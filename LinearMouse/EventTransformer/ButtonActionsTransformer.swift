@@ -203,6 +203,13 @@ extension ButtonActionsTransformer: EventTransformer, LogitechControlEventHandli
 
     func handleLogitechControlEvent(_ context: LogitechEventContext) -> Bool {
         guard let (mapping, action) = findLogitechMapping(for: context) else {
+            os_log(
+                "handleLogitechControlEvent: no mapping for cid=0x%{public}04X (mappings=%{public}d)",
+                log: Self.log,
+                type: .info,
+                context.controlIdentity.controlID,
+                mappings.count
+            )
             return false
         }
 

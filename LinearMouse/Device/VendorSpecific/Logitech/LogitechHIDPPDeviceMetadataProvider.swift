@@ -1975,6 +1975,15 @@ final class LogitechReprogrammableControlsMonitor {
                         button: reservedVirtualButtonNumber,
                         down: isPressed
                     )
+
+                    // When a diverted control has no active mapping in the current
+                    // context (e.g. user switched focus to an app without a binding),
+                    // request a reconfiguration so the monitor re-evaluates the
+                    // desired diverted set. If the control ends up un-diverted, the
+                    // next press will fall back to the device's native behavior.
+                    if !isPressed {
+                        requestReconfiguration()
+                    }
                 }
             }
         }
